@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b101a">
+  <meta name="description" content="Портретная галерея Архива Хогвартса. Коллекционные карточки и личные дела волшебников.">
+  <title>Архив Хогвартса · Галерея волшебников</title>
+  <link rel="icon" href="assets/icons/crest.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="magic.js" defer></script>
+</head>
+<body class="archive" id="top">
+  <a class="skip" href="#portraits">К списку волшебников</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="index.html" aria-current="page"><img class="crest" src="assets/icons/crest.svg" alt="">Архив Хогвартса</a>
+      <nav class="top-nav" aria-label="Навигация по архиву">
+        <a href="#portraits">К портретам ↓</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero archive-banner">
+      <div class="landscape" aria-hidden="true"></div>
+      <div class="stardust" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="flourish" aria-hidden="true"><i></i><img src="assets/icons/spark.svg" alt=""><i></i></div>
+        <h1 id="gallery-title">Галерея <em>волшебников</em></h1>
+      </div>
+      <div class="horizon" aria-hidden="true"><span>✧</span></div>
+    </div>
+    <ul class="wrap gallery" id="portraits" aria-labelledby="gallery-title">
+      <li>
+        <a class="gallery-card" href="asya/index.html" style="--house-glow: #344b72">
+          <span class="gallery-art">
+            <img src="asya/assets/asya-card.webp" width="1288" height="1221" alt="">
+          </span>
+          <span class="gallery-entry">
+            <span class="house"><img class="icon" src="assets/icons/shield.svg" alt="">Когтевран</span>
+            <span class="gallery-name">Ася</span>
+            <span class="gallery-order">Орден Любознательных</span>
+            <span class="gallery-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="gallery-card" href="pavel/index.html" style="--house-glow: #5c4833">
+          <span class="gallery-art">
+            <img src="pavel/assets/pavel-card.webp" width="1288" height="1221" alt="">
+          </span>
+          <span class="gallery-entry">
+            <span class="house"><img class="icon" src="assets/icons/shield.svg" alt="">Пуффендуй</span>
+            <span class="gallery-name">Павел</span>
+            <span class="gallery-order">Орден Крепкой Печени</span>
+            <span class="gallery-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="gallery-card" href="aleksey/index.html" style="--house-glow: #2f5144">
+          <span class="gallery-art">
+            <img src="aleksey/assets/aleksey-card.webp" width="1289" height="1221" alt="">
+          </span>
+          <span class="gallery-entry">
+            <span class="house"><img class="icon" src="assets/icons/shield.svg" alt="">Слизерин</span>
+            <span class="gallery-name gallery-name-long">Лорд Куни-де-Мастер</span>
+            <span class="gallery-order">Орден Салазара Слизерина</span>
+            <span class="gallery-arrow" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="index.html"><img class="icon" src="assets/icons/book.svg" alt="">Архив Хогвартса</a>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
