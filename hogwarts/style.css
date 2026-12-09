@@ -269,5 +269,6 @@ html:has(.viewer[open], .rave-dialog[open]) { overflow: hidden; }
   .archive-banner .landscape { background-position: center, center, 18% center; }
   .gallery { grid-template-columns: 1fr; gap: 16px; }
   .gallery-card { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); padding: clamp(18px, 4vw, 30px); gap: 20px; }
+  .gallery-name-long { font-size: clamp(23px, calc(12.5vw - 12px), 28px); }
   .gallery-arrow { margin-top: 12px; }
 }
