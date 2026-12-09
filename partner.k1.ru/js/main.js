@@ -440,7 +440,7 @@ const w = {
         </div>
         <div class="panel-foot">
           <p>Точный формат платформа рекомендует после заявки — по площади, услугам и локации центра.</p>
-          <button class="btn btn-primary" type="button" data-open-modal data-testid="button-format-cta-${t.key}">Подобрать</button>
+          <a class="btn btn-primary" href="#steps" data-testid="button-format-cta-${t.key}">Подобрать</a>
         </div>
       </section>`,
     )
@@ -552,8 +552,9 @@ const w = {
   });
 })();
 (function () {
-  const e = o("#modal-root"),
-    s = o(".modal-sheet", e),
+  const e = o("#modal-root");
+  if (!e) return;
+  const s = o(".modal-sheet", e),
     n = o("#modal-body"),
     t = n.innerHTML;
   let a = null;
