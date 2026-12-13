@@ -93,23 +93,30 @@ if (frogLink && raveDialog) {
   });
 }
 
-const dossier = document.getElementById("dossier");
-if (dossier) {
-  const navLinks = [...document.querySelectorAll(".top-nav a, .contents a")];
-  const chapters = [...document.querySelectorAll(".chronicle section")];
+const chapters = document.querySelectorAll(".chronicle section");
+if (chapters.length) {
+  const dossier = document.getElementById("dossier");
+  const navLinks = document.querySelectorAll(".top-nav a");
+  const chapterLinks = document.querySelectorAll(".contents a");
   let scheduled = false;
+
+  function markLocation(links, id) {
+    for (const link of links) {
+      if (link.hash.slice(1) === id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
 
   function highlightSection() {
     const marker = Math.min(innerHeight * .32, 180);
-    let chapter = null;
+    let chapter = dossier ? null : chapters[0].id;
     for (const section of chapters) {
       if (section.getBoundingClientRect().top <= marker) chapter = section.id;
     }
-    const main = chapter ? "biography" : dossier.getBoundingClientRect().top <= marker ? "dossier" : "card";
-    for (const link of navLinks) {
-      const active = link.hash.slice(1) === (link.closest(".contents") ? chapter : main);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+    markLocation(chapterLinks, chapter);
+    if (dossier) {
+      const main = chapter ? "biography" : dossier.getBoundingClientRect().top <= marker ? "dossier" : "card";
+      markLocation(navLinks, main);
     }
     scheduled = false;
   }

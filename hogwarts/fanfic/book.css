@@ -1,0 +1,121 @@
+.cover { min-height: clamp(222px, 21vw, 400px); }
+.cover .landscape { background-position: center, center, center 40%; }
+.cover h1 { font-size: clamp(62px, 6.6vw, 112px); }
+.book-label, .chronicle h2 span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--gold);
+  font: 600 11px/1.5 var(--sans);
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+.book-label { margin-bottom: 22px; color: #edcc8e; }
+.book-label::before, .book-label::after {
+  content: "";
+  width: 64px;
+  height: 10px;
+  background: url("../assets/icons/spark.svg") right center / 10px no-repeat,
+    linear-gradient(90deg, transparent, #dabb7b) left center / 48px 1px no-repeat;
+}
+.book-label::after { transform: scaleX(-1); }
+
+.reading {
+  max-width: 1130px;
+  grid-template-columns: clamp(240px, 18vw, 262px) minmax(0, 36em);
+  gap: clamp(40px, 5.4vw, 84px);
+  margin-block: clamp(44px, 4vw, 70px) 72px;
+  font-size: clamp(18px, 1.35vw, 20px);
+  scroll-margin-top: 40px;
+}
+.contents { top: 40px; }
+.contents p { font-size: 11px; margin-bottom: 19px; }
+.contents .icon { width: 18px; }
+.contents a {
+  display: flex;
+  align-items: baseline;
+  padding-block: 9px;
+  font: 500 21px/1.25 var(--serif);
+  color: #c7c9cf;
+}
+.contents a span { flex: 0 0 2.2em; font-size: .81em; color: #bfa574; }
+.contents a[aria-current] { position: relative; }
+.contents a[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: calc(50% - 6px);
+  width: 11px;
+  height: 11px;
+  background: var(--night) url("../assets/icons/spark.svg") center / contain no-repeat;
+}
+
+.chronicle section { scroll-margin-top: 38px; }
+.chronicle section + section { margin-top: 2.6em; padding-top: 2.6em; }
+.chronicle h2 { margin-bottom: 32px; text-align: center; font-size: clamp(40px, 3.4vw, 52px); }
+.chronicle h2 span { margin-bottom: 12px; }
+.chronicle p {
+  color: #dedbd5;
+  font-size: 1em;
+  line-height: 1.72;
+  text-wrap: pretty;
+  orphans: 3;
+  widows: 3;
+}
+.chronicle p + p { text-indent: 1.6em; margin-top: .2em; }
+.chronicle h2 + p::first-letter {
+  float: left;
+  margin: .05em .08em 0 0;
+  color: var(--gold);
+  font: 500 3.86em/.76 var(--serif);
+}
+.chronicle hr {
+  margin: 1.8em auto;
+  width: 62px;
+  height: 14px;
+  border: 0;
+  background: url("../assets/icons/spark.svg") center / 14px no-repeat,
+    url("../assets/icons/spark.svg") left center / 7px no-repeat,
+    url("../assets/icons/spark.svg") right center / 7px no-repeat;
+}
+.chronicle .flourish { width: fit-content; margin: 2.5em auto 0; }
+.chronicle .flourish i:first-child { transform: scaleX(-1); }
+
+@media (max-height: 370px) {
+  .contents { position: static; }
+}
+@media (max-width: 900px) {
+  .reading { grid-template-columns: minmax(0, 36em); justify-content: center; gap: 36px; margin-block: 30px 48px; }
+  .contents {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    gap: 0 20px;
+    padding: 0 0 20px;
+    border-left: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .contents p { grid-column: 1 / -1; justify-content: center; margin-bottom: 10px; }
+  .contents a { font-size: clamp(17px, 4.45vw, 20px); padding-block: 7px; }
+  .contents a span { flex-basis: 1.85em; }
+  .contents a[aria-current]::before { display: none; }
+}
+@media (max-width: 700px) {
+  .cover { min-height: 202px; }
+  .cover .landscape { background-position: center, center, 12% center; }
+  .cover h1 { font-size: clamp(43px, 11.5vw, 62px); }
+  .book-label { font-size: 10px; margin-bottom: 16px; }
+  .chronicle h2 { font-size: clamp(34px, 9.5vw, 40px); margin-bottom: 24px; }
+  .chronicle h2 span { margin-bottom: 8px; font-size: 10px; }
+  .chronicle p { line-height: 1.63; }
+  .chronicle p + p { text-indent: 1.2em; }
+  .chronicle h2 + p::first-letter { font-size: 3.72em; }
+}
+@media (max-width: 420px) {
+  .contents { column-gap: 8px; grid-template-columns: 1.16fr 1fr; }
+  .contents a { font-size: clamp(15px, 4.4vw, 18px); }
+  .contents a span { flex-basis: 1.7em; }
+}

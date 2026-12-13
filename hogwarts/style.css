@@ -217,6 +217,10 @@ html:has(.viewer[open], .rave-dialog[open]) { overflow: hidden; }
 
 .archive { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
 .archive main { flex: 1; }
+.archive .top-nav { display: flex; }
+.top-nav .book-link { display: flex; gap: 8px; color: var(--gold); }
+.book-link .icon { width: 18px; }
+.top-nav .book-link:hover { color: #ffe2a7; }
 .archive-banner { display: grid; align-items: center; min-height: clamp(200px, 20vw, 310px); padding: 34px 0 46px; text-align: center; }
 .archive-banner h1 { margin: 0; font-size: clamp(52px, 6.4vw, 94px); }
 .archive-banner .flourish { margin: 0 auto 20px; width: fit-content; }
@@ -270,6 +274,8 @@ html:has(.viewer[open], .rave-dialog[open]) { overflow: hidden; }
   .gallery-arrow { margin-top: 12px; }
 }
 @media (max-width: 700px) {
+  .archive .portraits-link { display: none; }
+  .archive .brand { font-size: clamp(19px, 6vw, 24px); }
   .archive-banner { min-height: 190px; }
   .archive-banner h1 { font-size: clamp(44px, 9.2vw, 60px); }
   .archive-banner .landscape { background-position: center, center, 18% center; }
