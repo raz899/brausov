@@ -121,7 +121,11 @@
   </footer>
   <dialog id="rave-dialog" class="rave-dialog" aria-label="Видео с лягушкой">
     <div class="rave-screen">
-      <video playsinline preload="none"></video>
+      <video playsinline preload="auto" poster="../assets/rave-poster.webp"></video>
+      <template class="rave-sources">
+        <source src="../assets/rave.webm" type='video/webm; codecs="vp9, opus"'>
+        <source src="../assets/rave.mp4" type="video/mp4">
+      </template>
       <button class="close rave-close" type="button" aria-label="Закрыть видео"><img class="icon" src="../assets/icons/x.svg" alt=""></button>
     </div>
   </dialog>

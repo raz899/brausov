@@ -51,7 +51,27 @@ const raveDialog = document.querySelector(".rave-dialog");
 if (frogLink && raveDialog) {
   const screen = raveDialog.querySelector(".rave-screen");
   const video = screen.querySelector("video");
+  const sources = screen.querySelector(".rave-sources");
   let wasFullscreen = false;
+
+  // Keep sources inert until the footer approaches, even if preload="none" is ignored.
+  function loadVideo() {
+    if (video.firstElementChild) return;
+    // Some WebKit builds claim to support every WebM codec, even an invalid one.
+    if (video.canPlayType('video/webm; codecs="invalid"') === "probably") {
+      sources.content.prepend(sources.content.querySelector('source[type="video/mp4"]'));
+    }
+    video.append(sources.content);
+  }
+
+  if (!navigator.connection?.saveData && "IntersectionObserver" in window) {
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      preload.disconnect();
+      loadVideo();
+    }, { rootMargin: "1400px 0px" });
+    preload.observe(frogLink);
+  }
 
   function exitVideoFullscreen() {
     if (document.fullscreenElement === screen) {
@@ -62,8 +82,8 @@ if (frogLink && raveDialog) {
   frogLink.addEventListener("click", (event) => {
     if (typeof raveDialog.showModal !== "function" || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    loadVideo();
     raveDialog.showModal();
-    if (!video.hasAttribute("src")) video.src = frogLink.href;
     video.controls = false;
     video.play().catch((error) => {
       if (raveDialog.open && error.name !== "AbortError") video.controls = true;
